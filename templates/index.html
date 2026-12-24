@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="E-Commerce Business Intelligence and Analytics Dashboard">
+
+    <title>CommerceBI | Business Intelligence Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"
+            defer></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-chart-simple"></i>
+            </div>
+
+            <div>
+                <h2>CommerceBI</h2>
+                <span>Business Intelligence</span>
+            </div>
+        </div>
+
+        <div class="navigation-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+
+            <button class="nav-link active" data-section="overview">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-link" data-section="sales">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Sales Analytics</span>
+            </button>
+
+            <button class="nav-link" data-section="customers">
+                <i class="fa-solid fa-users"></i>
+                <span>Customer Analytics</span>
+            </button>
+
+            <button class="nav-link" data-section="products">
+                <i class="fa-solid fa-box"></i>
+                <span>Product Analytics</span>
+            </button>
+
+            <button class="nav-link" data-section="regions">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Regional Analytics</span>
+            </button>
+
+            <button class="nav-link" data-section="retention">
+                <i class="fa-solid fa-user-clock"></i>
+                <span>Customer Retention</span>
+            </button>
+
+            <button class="nav-link" data-section="performance">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Business Performance</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="system-status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="systemStatus">Checking connection...</span>
+            </div>
+
+            <div class="developer-info">
+                <span>Developed by</span>
+                <strong>Vedant Wadhonkar</strong>
+                <small>Version 1.0.0</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Top Header -->
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button id="menuToggle"
+                        class="icon-button"
+                        aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">Executive Overview</h1>
+                    <p id="pageSubtitle">
+                        E-Commerce Business Intelligence Dashboard
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span class="period-label">
+                    <i class="fa-regular fa-calendar"></i>
+                    2026
+                </span>
+
+                <button id="refreshButton"
+                        class="action-button">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    Refresh
+                </button>
+
+                <button id="themeToggle"
+                        class="icon-button"
+                        aria-label="Toggle color theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Dataset Information -->
+
+        <div class="dataset-banner">
+            <i class="fa-solid fa-circle-info"></i>
+
+            <span>
+                Synthetic demonstration dataset |
+                January 1 to December 24, 2026 |
+                Currency: INR
+            </span>
+
+            <span id="lastUpdated">Not refreshed yet</span>
+        </div>
+
+        <!-- Loading and Error States -->
+
+        <div id="loadingState" class="loading-state" hidden>
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Loading analytics...
+        </div>
+
+        <div id="errorState"
+             class="error-state"
+             role="alert"
+             hidden>
+        </div>
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section id="overview" class="dashboard-section active">
+
+            <div class="section-heading">
+                <h2>Key Performance Indicators</h2>
+                <p>Overall business performance at a glance</p>
+            </div>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+                    <div class="kpi-icon blue">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <span>Total Revenue</span>
+                    <h2 id="totalRevenue">--</h2>
+                    <small>Gross sales revenue</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon purple">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <span>Total Orders</span>
+                    <h2 id="totalOrders">--</h2>
+                    <small>Orders placed</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span>Total Customers</span>
+                    <h2 id="totalCustomers">--</h2>
+                    <small>Registered customers</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon orange">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <span>Average Order Value</span>
+                    <h2 id="avgOrderValue">--</h2>
+                    <small>Revenue per order</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon cyan">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <span>Units Sold</span>
+                    <h2 id="totalUnits">--</h2>
+                    <small>Total product quantity</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-icon pink">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <span>Customer Purchase Rate</span>
+                    <h2 id="purchaseRate">--</h2>
+                    <small>Customers with at least one order</small>
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card wide">
+                    <h3>Monthly Revenue Trend</h3>
+                    <p>Revenue performance throughout 2026</p>
+                    <div class="chart-container">
+                        <canvas id="overviewRevenueChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Category Revenue</h3>
+                    <p>Revenue distribution by product category</p>
+                    <div class="chart-container">
+                        <canvas id="overviewCategoryChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Regional Performance</h3>
+                    <p>Revenue across business regions</p>
+                    <div class="chart-container">
+                        <canvas id="overviewRegionChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Customer Distribution</h3>
+                    <p>Purchasing and non-purchasing customers</p>
+                    <div class="chart-container">
+                        <canvas id="overviewCustomerChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ================= SALES ANALYTICS ================= -->
+
+        <section id="sales" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+                <h2>Sales Analytics</h2>
+                <p>Revenue, order volume and monthly growth</p>
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Monthly Revenue</h3>
+                    <div class="chart-container">
+                        <canvas id="salesRevenueChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Monthly Revenue Growth (%)</h3>
+                    <div class="chart-container">
+                        <canvas id="salesGrowthChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Monthly Orders</h3>
+                    <div class="chart-container">
+                        <canvas id="salesOrdersChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Monthly Units Sold</h3>
+                    <div class="chart-container">
+                        <canvas id="salesUnitsChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>Monthly Sales Report</h3>
+
+                    <button class="export-button"
+                            data-export="salesTable">
+                        <i class="fa-solid fa-download"></i>
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="salesTable">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Orders</th>
+                                <th>Units Sold</th>
+                                <th>Revenue</th>
+                                <th>Previous Revenue</th>
+                                <th>Growth (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ================= CUSTOMER ANALYTICS ================= -->
+
+        <section id="customers" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+                <h2>Customer Analytics</h2>
+                <p>Customer purchasing behavior and spending</p>
+            </div>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+                    <span>Purchasing Customers</span>
+                    <h2 id="purchasingCustomers">--</h2>
+                </article>
+
+                <article class="kpi-card">
+                    <span>Never Purchased</span>
+                    <h2 id="neverPurchased">--</h2>
+                </article>
+
+                <article class="kpi-card">
+                    <span>Repeat Customers</span>
+                    <h2 id="repeatCustomers">--</h2>
+                </article>
+
+                <article class="kpi-card">
+                    <span>Repeat Customer Rate</span>
+                    <h2 id="repeatCustomerRate">--</h2>
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Customer Purchase Behavior</h3>
+                    <div class="chart-container">
+                        <canvas id="customerBehaviorChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Top 10 Customers by Spending</h3>
+                    <div class="chart-container">
+                        <canvas id="topCustomersChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>Top Customers</h3>
+
+                    <div class="table-actions">
+                        <input type="search"
+                               class="table-search"
+                               data-table="customersTable"
+                               placeholder="Search customers..."
+                               aria-label="Search customers">
+
+                        <button class="export-button"
+                                data-export="customersTable">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="customersTable">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Customer Name</th>
+                                <th>Region</th>
+                                <th>Orders</th>
+                                <th>Total Spending</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ================= PRODUCT ANALYTICS ================= -->
+
+        <section id="products" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+                <h2>Product Analytics</h2>
+                <p>Product and category performance</p>
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Top 10 Products by Revenue</h3>
+                    <div class="chart-container">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Category Revenue Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryRevenueChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>Top Products Report</h3>
+
+                    <div class="table-actions">
+                        <input type="search"
+                               class="table-search"
+                               data-table="productsTable"
+                               placeholder="Search products..."
+                               aria-label="Search products">
+
+                        <button class="export-button"
+                                data-export="productsTable">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Units Sold</th>
+                                <th>Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ================= REGIONAL ANALYTICS ================= -->
+
+        <section id="regions" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+                <h2>Regional Analytics</h2>
+                <p>Geographical distribution of business performance</p>
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Revenue by Region</h3>
+                    <div class="chart-container">
+                        <canvas id="regionRevenueChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Orders by Region</h3>
+                    <div class="chart-container">
+                        <canvas id="regionOrdersChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>Regional Performance Report</h3>
+
+                    <button class="export-button"
+                            data-export="regionsTable">
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="regionsTable">
+                        <thead>
+                            <tr>
+                                <th>Region</th>
+                                <th>Customers</th>
+                                <th>Orders</th>
+                                <th>Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regionsTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>City Performance Report</h3>
+
+                    <div class="table-actions">
+                        <input type="search"
+                               class="table-search"
+                               data-table="citiesTable"
+                               placeholder="Search cities..."
+                               aria-label="Search cities">
+
+                        <button class="export-button"
+                                data-export="citiesTable">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="citiesTable">
+                        <thead>
+                            <tr>
+                                <th>City</th>
+                                <th>Region</th>
+                                <th>Orders</th>
+                                <th>Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="citiesTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ================= CUSTOMER RETENTION ================= -->
+
+        <section id="retention" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+                <h2>Customer Retention</h2>
+                <p>Purchase recency and customer segmentation</p>
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Customer Recency Segments</h3>
+                    <div class="chart-container">
+                        <canvas id="retentionChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Customer Segment Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="retentionPercentageChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>Customer Segmentation Report</h3>
+
+                    <button class="export-button"
+                            data-export="retentionTable">
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="retentionTable">
+                        <thead>
+                            <tr>
+                                <th>Customer Segment</th>
+                                <th>Customers</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="retentionTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+            <article class="information-card">
+                <h3>Segmentation Methodology</h3>
+
+                <p>Active: Purchased within the last 30 days.</p>
+                <p>At Risk: Last purchase 31 to 90 days ago.</p>
+                <p>Inactive: Last purchase more than 90 days ago.</p>
+                <p>Never Purchased: No recorded orders.</p>
+
+                <small>
+                    Recency is calculated relative to the latest order
+                    date in the dataset. These are rule-based segments,
+                    not confirmed churn predictions.
+                </small>
+            </article>
+
+        </section>
+
+        <!-- ================= BUSINESS PERFORMANCE ================= -->
+
+        <section id="performance" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+                <h2>Business Performance</h2>
+                <p>Revenue benchmarking and regional contribution</p>
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Regional Revenue vs Average</h3>
+                    <div class="chart-container">
+                        <canvas id="benchmarkChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Revenue Contribution (%)</h3>
+                    <div class="chart-container">
+                        <canvas id="contributionChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="table-card">
+
+                <div class="table-header">
+                    <h3>Business Performance Scorecard</h3>
+
+                    <button class="export-button"
+                            data-export="performanceTable">
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="performanceTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Region</th>
+                                <th>Revenue</th>
+                                <th>Average Regional Revenue</th>
+                                <th>Contribution (%)</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="performanceTableBody"></tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="dashboard-footer">
+            <p>
+                CommerceBI | E-Commerce Business Intelligence & Analytics
+            </p>
+            <p>
+                Python · Flask · MySQL · Chart.js
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
