@@ -1,8 +1,24 @@
-# CommerceBI | E-Commerce Business Intelligence & Analytics
+## Live Demo
 
-![Python](https://img.shields.io/badge/Python-3.15-blue?logo=python) ![MySQL](https://img.shields.io/badge/MySQL-8.0-orange?logo=mysql) ![Flask](https://img.shields.io/badge/Flask-Web-black?logo=flask) ![Chart.js](https://img.shields.io/badge/Chart.js-Visualization-FF6384?logo=chartdotjs) ![Tests](https://img.shields.io/badge/Tests-12%2F12-brightgreen) ![License](https://img.shields.io/badge/License-MIT-green) ![AWS](https://img.shields.io/badge/AWS-Planned-orange)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Visit%20CommerceBI-2ea44f?style=for-the-badge)](https://commercebi.duckdns.org)
 
-## Overview
+**Live Application:** https://commercebi.duckdns.org
+
+CommerceBI is deployed on AWS EC2 using Flask, Gunicorn, Nginx, and MySQL.
+
+### Cloud Deployment Highlights
+
+- AWS EC2 with Ubuntu Linux
+- HTTPS encryption with Let's Encrypt
+- Automatic SSL certificate renewal
+- DuckDNS dynamic DNS updates
+- AWS Security Groups and UFW firewall
+- API rate limiting and security headers
+- Automatic application restart using systemd
+- Read-only database access
+- Local database backup
+
+> The dashboard uses synthetic e-commerce data for demonstration and analytical purposes.
 
 CommerceBI is an end-to-end e-commerce analytics platform that transforms relational transaction data into business insights using advanced SQL, Python, Flask REST APIs and interactive Chart.js dashboards.
 
