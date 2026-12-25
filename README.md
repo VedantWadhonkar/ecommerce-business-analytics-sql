@@ -1,21 +1,66 @@
 # CommerceBI | E-Commerce Business Intelligence & Analytics
 
-![Python](https://img.shields.io/badge/Python-3.14%2B-blue?logo=python)
-![MySQL](https://img.shields.io/badge/MySQL-8.x-orange?logo=mysql)
-![Flask](https://img.shields.io/badge/Flask-Web-black?logo=flask)
-![Chart.js](https://img.shields.io/badge/Chart.js-Visualization-FF6384?logo=chartdotjs)
+![Python](https://img.shields.io/badge/Python-3.14%2B-3776AB?logo=python&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?logo=mysql&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST_API-000000?logo=flask)
+![Chart.js](https://img.shields.io/badge/Chart.js-Visualization-FF6384?logo=chartdotjs&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-Deployed-FF9900)
 ![Tests](https://img.shields.io/badge/Tests-12%2F12-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-green)
-![AWS](https://img.shields.io/badge/AWS-Deployed-success)
 ![HTTPS](https://img.shields.io/badge/HTTPS-Enabled-success)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Overview
 
-CommerceBI is an end-to-end e-commerce analytics platform that transforms relational transaction data into business insights using advanced SQL, Python, Flask REST APIs and interactive Chart.js dashboards.
+CommerceBI is an end-to-end E-Commerce Business Intelligence and Analytics platform that transforms relational transaction data into actionable business insights using advanced SQL, Python, Flask REST APIs, MySQL, and interactive Chart.js dashboards.
 
-> The dashboard uses synthetic e-commerce data for demonstration and analytical purposes.
+The platform provides comprehensive sales, customer, product, regional, retention, and business performance analytics through a centralized interactive dashboard.
 
-CommerceBI is an end-to-end e-commerce analytics platform that transforms relational transaction data into business insights using advanced SQL, Python, Flask REST APIs and interactive Chart.js dashboards.
+## Live Demo
+
+[![Launch CommerceBI](https://img.shields.io/badge/Launch-CommerceBI_Dashboard-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://commercebi.duckdns.org)
+
+**Live Application:** [https://commercebi.duckdns.org](https://commercebi.duckdns.org)
+
+**Deployment Status:** Live on AWS EC2
+
+**Access:** Public dashboard with no login required.
+
+## Project at a Glance
+
+| Metric | Details |
+|---|---:|
+| Customers | 500 |
+| Products | 50 |
+| Orders | 5,000 |
+| Total Database Records | 17,537 |
+| SQL Analytics Modules | 8 |
+| SQL Analytics Tasks | 46 |
+| Dashboard Sections | 7 |
+| Interactive Charts | 18 |
+| Backend Tests Passed | 12/12 |
+
+## Cloud Deployment & Security
+
+CommerceBI is deployed on AWS EC2 using a production application server and reverse proxy architecture.
+
+- AWS EC2 with Ubuntu Linux
+- Gunicorn production application server
+- Nginx reverse proxy
+- MySQL relational database
+- HTTPS encryption using Let's Encrypt
+- Automatic SSL certificate renewal
+- DuckDNS dynamic DNS updates
+- AWS Security Groups and UFW firewall
+- Fail2ban SSH monitoring
+- API rate limiting
+- Content Security Policy (CSP)
+- HTTP security headers
+- Automatic application restart using systemd
+- Read-only database access
+- Local database backup
+
+> This project uses synthetic e-commerce data for demonstration, learning, and business analytics purposes.
+
 
 ## Executive dashboard
 
